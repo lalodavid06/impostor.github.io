@@ -1,0 +1,533 @@
+/* Variables CSS para colores y estilos */
+:root {
+    /* Modo claro (default) */
+    --primary-color: #3498db;
+    --primary-dark: #2980b9;
+    --secondary-color: #2ecc71;
+    --secondary-dark: #27ae60;
+    --accent-color: #e74c3c;
+    --light-color: #ecf0f1;
+    --dark-color: #2c3e50;
+    --text-color: #333;
+    --text-light: #7f8c8d;
+    --background-color: #f9f9f9;
+    --card-background: #ffffff;
+    --border-color: #ddd;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --impostor-color: #e74c3c;
+    --normal-color: #2ecc71;
+    --warning-color: #f39c12;
+    --success-color: #2ecc71;
+    
+    /* Tipografía */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+/* Modo oscuro */
+[data-theme="dark"] {
+    --primary-color: #3498db;
+    --primary-dark: #2980b9;
+    --secondary-color: #2ecc71;
+    --secondary-dark: #27ae60;
+    --accent-color: #e74c3c;
+    --light-color: #34495e;
+    --dark-color: #ecf0f1;
+    --text-color: #ecf0f1;
+    --text-light: #bdc3c7;
+    --background-color: #2c3e50;
+    --card-background: #34495e;
+    --border-color: #4a6572;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: var(--transition);
+    min-height: 100vh;
+    padding: 10px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    min-height: 95vh;
+    max-height: 95vh;
+    overflow-y: auto;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+h1 {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* Contenido principal */
+.content {
+    flex: 1;
+    padding: 0 15px 20px;
+}
+
+/* Secciones */
+.game-description {
+    background-color: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--primary-color);
+}
+
+.menu-section, .game-info, .player-card, .game-summary, .instructions {
+    background-color: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+/* Formularios y controles */
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 1.1rem;
+}
+
+.player-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.btn-counter {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.btn-counter:hover {
+    background-color: var(--primary-dark);
+}
+
+#player-count {
+    width: 80px;
+    height: 50px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    margin: 0 15px;
+    background-color: var(--card-background);
+    color: var(--text-color);
+}
+
+.player-count-display {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-light);
+}
+
+select {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1.1rem;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    margin-bottom: 15px;
+    transition: var(--transition);
+}
+
+select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.random-category-section {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.or-text {
+    margin: 15px 0;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.category-info {
+    background-color: rgba(52, 152, 219, 0.1);
+    border-radius: var(--border-radius);
+    padding: 15px;
+    margin-top: 15px;
+    text-align: center;
+    border-left: 4px solid var(--primary-color);
+}
+
+/* Botones */
+.btn-primary, .btn-secondary, .btn-success, .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 25px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #27ae60;
+}
+
+.btn-icon {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.btn-icon:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] .btn-icon:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Tarjeta de jugador */
+.player-card {
+    border: 2px solid var(--primary-color);
+}
+
+.player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.player-number {
+    background-color: var(--primary-color);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.info-value {
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-align: right;
+}
+
+.role-normal {
+    color: var(--normal-color);
+}
+
+.role-impostor {
+    color: var(--impostor-color);
+}
+
+.secret-value {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+}
+
+.impostor-warning {
+    background-color: rgba(231, 76, 60, 0.1);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-top: 25px;
+    border-left: 5px solid var(--impostor-color);
+    display: flex;
+    align-items: flex-start;
+}
+
+.impostor-warning i {
+    color: var(--impostor-color);
+    font-size: 1.5rem;
+    margin-right: 15px;
+    margin-top: 3px;
+}
+
+.warning {
+    color: var(--warning-color);
+    font-weight: 600;
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.warning i {
+    margin-right: 10px;
+}
+
+/* Navegación entre jugadores */
+.navigation-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.navigation-buttons button {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* Barra de progreso */
+.progress-container {
+    margin-top: 30px;
+}
+
+.progress-bar {
+    height: 10px;
+    background-color: var(--border-color);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--primary-color);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+/* Resumen del juego */
+.success-message {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.success-message i {
+    color: var(--success-color);
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.summary-item {
+    background-color: rgba(52, 152, 219, 0.1);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    text-align: center;
+    border-top: 4px solid var(--primary-color);
+}
+
+.summary-label {
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.summary-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.impostor-value {
+    color: var(--impostor-color);
+}
+
+/* Instrucciones */
+.instructions h3 {
+    margin-bottom: 15px;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+}
+
+.instructions h3 i {
+    margin-right: 10px;
+}
+
+.instructions ol {
+    padding-left: 25px;
+}
+
+.instructions li {
+    margin-bottom: 10px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 20px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.theme-toggle {
+    margin-bottom: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .content {
+        padding: 0 10px 15px;
+    }
+    
+    .menu-section, .game-info, .player-card, .game-summary, .instructions {
+        padding: 20px;
+    }
+    
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .navigation-buttons {
+        flex-direction: column;
+    }
+    
+    .navigation-buttons button {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .player-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .player-number {
+        margin-top: 10px;
+    }
+    
+    .info-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .info-value {
+        margin-top: 5px;
+        text-align: left;
+    }
+}
